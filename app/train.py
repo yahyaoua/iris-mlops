@@ -48,6 +48,7 @@ def train():
             mlflow.sklearn.log_model(
                 model,
                 name="model",
+                skops_trusted_types=["sklearn.tree._tree.Tree"],
             )
 
             if f1 > best_score:
