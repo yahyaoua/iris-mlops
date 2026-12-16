@@ -47,8 +47,8 @@ def train():
             mlflow.log_metric("f1_macro", f1)
             mlflow.sklearn.log_model(
                 model,
-                name="model",
-                skops_trusted_types=["sklearn.tree._tree.Tree"],
+                artifact_path="model",
+                serialization_format="cloudpickle",
             )
 
             if f1 > best_score:
